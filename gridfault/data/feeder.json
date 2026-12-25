@@ -1,0 +1,40 @@
+{
+ "name": "27.6 kV feeder",
+ "base_mva": 100,
+ "notes": "Synthetic feeder made up for this project. Loads, lengths, conductor and transformer impedances are assumed round numbers, not utility data.",
+ "buses": [
+  {"id": 1, "kv": 230, "name": "Grid", "xy": [0, 0], "vmin": 0.9},
+  {"id": 2, "kv": 27.6, "name": "Station bus", "xy": [2, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 3, "kv": 27.6, "name": "F1", "pd": 3, "qd": 1, "xy": [4, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 4, "kv": 27.6, "name": "F2", "pd": 3, "qd": 1, "xy": [6, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 5, "kv": 27.6, "name": "F3", "pd": 2.5, "qd": 0.8, "xy": [8, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 6, "kv": 27.6, "name": "F4", "pd": 1, "qd": 0.3, "xy": [10, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 7, "kv": 27.6, "name": "F5", "pd": 1.2, "qd": 0.4, "xy": [12, 0], "vmin": 0.94, "vmax": 1.06},
+  {"id": 8, "kv": 27.6, "name": "Lat 1", "pd": 0.8, "qd": 0.25, "xy": [8, -1.6], "vmin": 0.94, "vmax": 1.06},
+  {"id": 9, "kv": 27.6, "name": "Lat 2", "pd": 0.7, "qd": 0.2, "xy": [8, -3.2], "vmin": 0.94, "vmax": 1.06},
+  {"id": 10, "kv": 0.6, "name": "Customer", "pd": 1.5, "qd": 0.5, "xy": [12, -1.8], "vmin": 0.9, "vmax": 1.06}
+ ],
+ "lines": [
+  {"name": "L2-3", "f": 2, "t": 3, "km": 3, "r": 0.12, "x": 0.4, "r0": 0.3, "x0": 1.25, "b_us": 4.0, "amps": 600},
+  {"name": "L3-4", "f": 3, "t": 4, "km": 3, "r": 0.12, "x": 0.4, "r0": 0.3, "x0": 1.25, "b_us": 4.0, "amps": 600},
+  {"name": "L4-5", "f": 4, "t": 5, "km": 3, "r": 0.12, "x": 0.4, "r0": 0.3, "x0": 1.25, "b_us": 4.0, "amps": 600},
+  {"name": "L5-6", "f": 5, "t": 6, "km": 3, "r": 0.12, "x": 0.4, "r0": 0.3, "x0": 1.25, "b_us": 4.0, "amps": 600},
+  {"name": "L6-7", "f": 6, "t": 7, "km": 3, "r": 0.12, "x": 0.4, "r0": 0.3, "x0": 1.25, "b_us": 4.0, "amps": 600},
+  {"name": "L5-8", "f": 5, "t": 8, "km": 2, "r": 0.35, "x": 0.45, "r0": 0.53, "x0": 1.4, "b_us": 3.6, "amps": 300},
+  {"name": "L8-9", "f": 8, "t": 9, "km": 3, "r": 0.35, "x": 0.45, "r0": 0.53, "x0": 1.4, "b_us": 3.6, "amps": 300}
+ ],
+ "transformers": [
+  {"name": "T1", "f": 1, "t": 2, "mva": 50, "r": 0.005, "x": 0.15, "conn": "Dyn", "shift": 30, "tap": 0.9625},
+  {"name": "T2", "f": 7, "t": 10, "mva": 2.5, "r": 0.01, "x": 0.0575, "conn": "Dyn", "shift": 30}
+ ],
+ "generators": [
+  {"bus": 1, "v": 1.0, "slack": true, "sc_mva": 5000, "sc_mva_1ph": 4000, "x_over_r": 15}
+ ],
+ "relays": [
+  {"name": "R1", "branch": "L2-3", "backs_up": ["R2"], "trips_for": [2, 3, 4]},
+  {"name": "R2", "branch": "L4-5", "backs_up": ["R3", "R4"], "trips_for": [4, 5, 6, 7]},
+  {"name": "R3", "branch": "L5-8", "backs_up": [], "trips_for": [5, 8, 9]},
+  {"name": "R4", "branch": "T2", "backs_up": [], "trips_for": [7, 10]}
+ ],
+ "study": {"station_transformer": "T1", "station_bus": 2, "station_setpoint": 1.02, "tap_step": 0.00625, "tap_steps": 16, "light_load": 0.25, "vlow": 0.94, "vhigh": 1.06, "reverse_share": 0.6, "inverter_fault_pu": 1.2}
+}
