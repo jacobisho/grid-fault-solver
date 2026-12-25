@@ -1,6 +1,6 @@
 # Grid fault solver
 
-A power system analysis tool written from scratch in Python. It solves load flow, works out short
+I designed a power system analysis tool in Python. It solves load flow, works out short
 circuit currents, checks what happens when any one line is lost, and sets overcurrent relays on a
 27.6 kV feeder. I used it to answer one question: how much solar can that feeder take?
 
